@@ -1,0 +1,13 @@
+.vercel
+node_modules
+android/app/build
+android/build
+android/.gradle
+
+.vercel
+.env*
+
+# Built app (downloaded from the live site instead)
+*.apk
+# One-off upload for the Google console
+oauth-logo-120.png

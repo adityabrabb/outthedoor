@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.outthedoor.door",
+    "sha256_cert_fingerprints": ["EB:31:17:89:77:C1:A7:2D:5C:7F:22:BB:05:B9:4E:CA:F0:B5:DE:E7:66:5C:1B:A2:1D:74:51:35:3E:F6:64:28"]
+  }
+}]

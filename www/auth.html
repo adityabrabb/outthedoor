@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OutTheDoor · signing in</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #FBF3E6; color: #1E2A5A;
+           font: 600 17px system-ui, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+    a { display: inline-block; margin-top: 16px; background: #1E2A5A; color: #fff; text-decoration: none;
+        padding: 14px 22px; border-radius: 999px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div id="msg">Signing you in…</div>
+  <script>
+    /*
+     * Google sends the user back here with the token in the URL hash.
+     * state=web -> hand it to the website through localStorage and go home.
+     * state=app -> hand it to the Android app through outthedoor://auth.
+     */
+    (function () {
+      var hash = location.hash.slice(1);
+      var state = new URLSearchParams(hash).get('state') || 'web';
+      if (state === 'app') {
+        var link = 'outthedoor://auth#' + hash;
+        document.getElementById('msg').innerHTML = 'Signed in. Back to the app…<br><a href="' + link + '">Open OutTheDoor</a>';
+        location.href = link;
+      } else {
+        localStorage.setItem('otd-google-hash', hash);
+        location.replace('./');
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OutTheDoor</title>
+  <meta name="theme-color" content="#F7F8F3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="OutTheDoor">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Startup animation: the door swings open, light spills out, a tick draws in, then you step through.
+       Plays once per launch (sessionStorage); tap to skip. -->
+  <div id="splash" aria-hidden="true">
+    <div class="sp-scene">
+      <div class="sp-door">
+        <div class="sp-light">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <div class="sp-leaf"><i class="sp-panel"></i><i class="sp-panel"></i><i class="sp-knob"></i></div>
+      </div>
+      <div class="sp-spill"></div>
+    </div>
+    <div class="sp-word">OutTheDoor</div>
+    <div class="sp-tag">Leave with everything.</div>
+  </div>
+  <script>
+    (function () {
+      var s = document.getElementById('splash');
+      var quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* ?splash=hold keeps it on screen (for checking frames). */
+      var hold = /[?&]splash=hold/.test(location.search);
+      if (!hold && (quiet || sessionStorage.getItem('otd-splash'))) { s.remove(); return; }
+      sessionStorage.setItem('otd-splash', '1');
+      var done = function () { if (s.isConnected) s.remove(); };
+      s.addEventListener('click', function () { s.classList.add('sp-skip'); setTimeout(done, 250); });
+      if (!hold) setTimeout(done, 1900);
+    })();
+  </script>
+
+  <main id="view"><!-- Filled by app.js --></main>
+
+  <!-- Bottom tab bar -->
+  <nav class="tabs">
+    <button data-tab="home" class="tab"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b>Home</b></button>
+    <button data-tab="calendar" class="tab"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg><b>Calendar</b></button>
+    <button data-tab="bags" class="tab"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg><b>Bags</b></button>
+    <button data-tab="settings" class="tab"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg><b>Settings</b></button>
+  </nav>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="engine.js"></script>
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
